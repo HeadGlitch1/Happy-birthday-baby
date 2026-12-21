@@ -20,9 +20,45 @@
       width: 100vw;
       height: 100vh;
     }
+    .music-btn {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top));
+      right: 18px;
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 182, 214, 0.28);
+      background: rgba(14, 8, 12, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffe3ef;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .music-btn:active {
+      transform: scale(0.97);
+    }
+    .music-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 182, 214, 0.45);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .music-btn.playing .music-dot {
+      background: #ff7eb6;
+      box-shadow: 0 0 10px rgba(255, 126, 182, 0.9);
+      transform: scale(1.2);
+    }
     .caption {
       position: fixed;
-      bottom: 42px;
+      bottom: max(36px, env(safe-area-inset-bottom));
       left: 0;
       right: 0;
       text-align: center;
@@ -49,14 +85,99 @@
 <body>
   <canvas id="scene"></canvas>
 
+  <button id="musicBtn" class="music-btn" type="button" aria-pressed="false">
+    <span class="music-dot"></span>
+    <span id="musicLabel">Tap for music</span>
+  </button>
+
+  <!-- Put your uploaded audio file at the repo root and match its exact filename/extension -->
+  <audio id="bgm" src="./music.mp3" autoplay loop playsinline preload="auto"></audio>
+
   <div class="caption">
     <div class="message">for my pretty baby🥹❤️</div>
-    <span class="hint">drag to spin • tap to pause</span>
+    <span class="hint">drag to spin • tap flower to pause</span>
   </div>
 
   <script>
     const canvas = document.getElementById("scene");
     const ctx = canvas.getContext("2d");
+    const bgm = document.getElementById("bgm");
+    const musicBtn = document.getElementById("musicBtn");
+    const musicLabel = document.getElementById("musicLabel");
+
+    let userPaused = false;
+    let fallbackArmed = false;
+
+    function syncMusicUI() {
+      const playing = !bgm.paused;
+      musicBtn.classList.toggle("playing", playing);
+      musicBtn.setAttribute("aria-pressed", String(playing));
+      if (playing) {
+        musicLabel.textContent = "Pause music";
+      } else if (bgm.error) {
+        musicLabel.textContent = "Check music.mp3";
+      } else {
+        musicLabel.textContent = fallbackArmed ? "Tap for music" : "Play music";
+      }
+    }
+
+    function armFirstInteractionPlay() {
+      if (fallbackArmed) return;
+      fallbackArmed = true;
+      syncMusicUI();
+
+      const unlock = async () => {
+        if (userPaused || !bgm.paused) return;
+        try {
+          await bgm.play();
+          fallbackArmed = false;
+        } catch (_) {}
+        syncMusicUI();
+      };
+
+      window.addEventListener("pointerdown", unlock, { once: true, passive: true });
+      window.addEventListener("keydown", unlock, { once: true });
+    }
+
+    async function attemptAutoplay() {
+      try {
+        await bgm.play();
+        fallbackArmed = false;
+      } catch (_) {
+        armFirstInteractionPlay();
+      }
+      syncMusicUI();
+    }
+
+    async function toggleMusic() {
+      try {
+        if (bgm.paused) {
+          userPaused = false;
+          await bgm.play();
+          fallbackArmed = false;
+        } else {
+          userPaused = true;
+          bgm.pause();
+        }
+      } catch (_) {
+        musicLabel.textContent = "Check music.mp3";
+      }
+      syncMusicUI();
+    }
+
+    musicBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleMusic();
+    });
+
+    bgm.addEventListener("canplay", () => {
+      if (!userPaused && bgm.paused) attemptAutoplay();
+    });
+    bgm.addEventListener("play", syncMusicUI);
+    bgm.addEventListener("pause", syncMusicUI);
+    bgm.addEventListener("error", syncMusicUI);
+
+    window.addEventListener("DOMContentLoaded", attemptAutoplay);
 
     const GOLDEN = Math.PI * (3 - Math.sqrt(5));
     const CHARS = ".,:-=+*#%@";
@@ -88,7 +209,6 @@
       const ROSE_SIZE = 1.0;
       const petals = 30;
 
-      // 1. Petals (deep rose base -> bright pink -> soft white-pink tips)
       for (let k = 0; k < petals; k++) {
         const q = k / (petals - 1);
         const reach = ROSE_SIZE * (0.55 + 0.65 * q);
@@ -137,7 +257,6 @@
         }
       }
 
-      // 2. Center filaments & orange anthers
       const stamens = 7;
       for (let k = 0; k < stamens; k++) {
         const ang = (k / stamens) * Math.PI * 2 + 0.25;
@@ -173,86 +292,4 @@
 
     function render() {
       ctx.fillStyle = "#000";
-      ctx.fillRect(0, 0, W, H);
-
-      if (autoRotate && !dragging) {
-        rotY += 0.008;
-      }
-
-      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
-      const cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
-
-      const scale = Math.min(W, H) * 0.42;
-      const cx = W / 2;
-      const cy = H * 0.46;
-      const fontSize = Math.max(7, Math.min(11, Math.round(Math.min(W, H) / 48)));
-
-      const projected = new Array(points.length);
-      for (let i = 0; i < points.length; i++) {
-        const p = points[i];
-
-        const x1 = p.x * cosY - p.z * sinY;
-        const z1 = p.x * sinY + p.z * cosY;
-
-        const y2 = p.y * cosX - z1 * sinX;
-        const z2 = p.y * sinX + z1 * cosX;
-
-        const perspective = 2.9 / (2.9 - z2);
-        const sx = cx + x1 * scale * perspective;
-        const sy = cy - y2 * scale * perspective;
-
-        projected[i] = { sx, sy, z: z2, p };
-      }
-
-      projected.sort((a, b) => a.z - b.z);
-
-      ctx.font = `600 ${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-
-      for (let i = 0; i < projected.length; i++) {
-        const { sx, sy, z, p } = projected[i];
-        const depthLight = Math.max(0.28, Math.min(1.15, (z + 1.2) * 0.48));
-        const lum = Math.max(0, Math.min(1, p.shade * depthLight));
-        const charIdx = Math.min(CHARS.length - 1, Math.floor(lum * CHARS.length));
-
-        const r = Math.min(255, Math.round(p.r * depthLight));
-        const g = Math.min(255, Math.round(p.g * depthLight));
-        const b = Math.min(255, Math.round(p.b * depthLight));
-
-        ctx.fillStyle = `rgb(${r},${g},${b})`;
-        ctx.fillText(CHARS[charIdx], sx, sy);
-      }
-
-      requestAnimationFrame(render);
-    }
-
-    canvas.addEventListener("pointerdown", (e) => {
-      dragging = true;
-      moved = false;
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
-
-    canvas.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
-      rotY += dx * 0.01;
-      tiltX = Math.max(-1.1, Math.min(1.4, tiltX + dy * 0.008));
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
-
-    window.addEventListener("pointerup", () => {
-      if (dragging && !moved) autoRotate = !autoRotate;
-      dragging = false;
-    });
-
-    window.addEventListener("resize", resize);
-    resize();
-    render();
-  </script>
-</body>
-</html>
+      ctx.fillRect(0,
