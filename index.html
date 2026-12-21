@@ -2,995 +2,257 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday Sweetheart!</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-  <!-- Canvas Confetti CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>for my pretty baby🥹❤️</title>
   <style>
-    :root {
-      --bg-dark: #0a0e1a;
-      --card-bg: #121829;
-      --accent-pink: #00d2ff;
-      --accent-glow: rgba(0, 210, 255, 0.35);
-      --text-main: #f3f0f7;
-      --text-muted: #8b9bb4;
-      --border-color: rgba(0, 210, 255, 0.15);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Floating Hearts Container */
-    #heartsContainer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
-
-    .floating-heart {
-      position: absolute;
-      bottom: -30px;
-      color: var(--accent-pink);
-      font-size: 1.2rem;
-      opacity: 0.6;
-      animation: floatUp linear infinite;
-    }
-
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) scale(0.8) rotate(0deg);
-        opacity: 0;
-      }
-      20% {
-        opacity: 0.7;
-      }
-      100% {
-        transform: translateY(-105vh) scale(1.2) rotate(360deg);
-        opacity: 0;
-      }
-    }
-
-    /* Peeking Edge Vector Cat Styling */
-    .corner-cat-wrapper {
-      position: fixed;
-      bottom: -2px;
-      right: 20px;
-      z-index: 1001;
-      cursor: pointer;
-      user-select: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: transform 0.2s ease;
-    }
-
-    .corner-cat-wrapper:hover, .corner-cat-wrapper:active {
-      transform: translateY(-5px) scale(1.05);
-    }
-
-    .cat-svg {
-      width: 65px;
-      height: auto;
-      filter: drop-shadow(0 -3px 10px rgba(0, 210, 255, 0.4));
-      animation: catPeek 3s ease-in-out infinite alternate;
-    }
-
-    @keyframes catPeek {
-      0% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-4px) rotate(2deg); }
-      100% { transform: translateY(0) rotate(-2deg); }
-    }
-
-    /* Login Modal Overlay */
-    .login-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background: rgba(10, 14, 26, 0.94);
-      backdrop-filter: blur(12px);
-      z-index: 9999;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
-    }
-
-    .login-overlay.hidden {
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    .login-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 24px;
-      padding: 40px 30px;
-      width: 100%;
-      max-width: 400px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px var(--accent-glow);
-      text-align: center;
-    }
-
-    .login-card h2 {
-      font-family: 'Great Vibes', cursive;
-      font-size: 3rem;
-      color: var(--accent-pink);
-      margin-bottom: 8px;
-    }
-
-    .login-card p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 24px;
-    }
-
-    .input-group {
-      margin-bottom: 16px;
-      text-align: left;
-    }
-
-    .input-group label {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .input-group input {
-      width: 100%;
-      padding: 12px 16px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      color: var(--text-main);
-      font-size: 1rem;
-      outline: none;
-      transition: border-color 0.3s ease;
-    }
-
-    .input-group input:focus {
-      border-color: var(--accent-pink);
-      box-shadow: 0 0 10px var(--accent-glow);
-    }
-
-    .login-btn {
-      width: 100%;
-      padding: 14px;
-      background: var(--accent-pink);
-      border: none;
-      border-radius: 12px;
-      color: #000;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-      margin-top: 10px;
-      box-shadow: 0 0 15px var(--accent-glow);
-      transition: transform 0.2s ease, background 0.3s ease;
-    }
-
-    .login-btn:active {
-      transform: scale(0.98);
-    }
-
-    .error-msg {
-      color: #ff4d4d;
-      font-size: 0.85rem;
-      margin-top: 12px;
-      display: none;
-    }
-
-    /* Music Player Bar */
-    .music-bar {
-      position: fixed;
-      top: 15px;
-      right: 15px;
-      z-index: 1000;
-      background: rgba(18, 24, 41, 0.88);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border-color);
-      border-radius: 30px;
-      padding: 8px 18px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
-    }
-
-    .music-btn {
-      background: var(--accent-pink);
-      border: none;
-      color: #000;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 1rem;
-      font-weight: bold;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 10px var(--accent-glow);
-    }
-
-    .music-text {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    /* Hero Section */
-    .hero {
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 20px;
-      background: radial-gradient(circle at center, rgba(0, 210, 255, 0.18) 0%, transparent 70%);
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero h1 {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(3.5rem, 8vw, 6rem);
-      color: var(--accent-pink);
-      text-shadow: 0 0 20px var(--accent-glow);
-      margin-bottom: 10px;
-    }
-
-    .hero p {
-      font-size: clamp(1rem, 3vw, 1.3rem);
-      color: var(--text-muted);
-      max-width: 600px;
-    }
-
-    /* Live Counter Styling */
-    .counter-grid {
-      display: flex;
-      gap: 16px;
-      margin-top: 25px;
-    }
-
-    .counter-box {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 12px 18px;
-      min-width: 70px;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
-    }
-
-    .counter-num {
-      font-size: 1.4rem;
-      font-weight: 600;
-      color: var(--accent-pink);
-    }
-
-    .counter-label {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .scroll-indicator {
-      margin-top: 35px;
-      font-size: 0.9rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--accent-pink);
-      opacity: 0.8;
-      animation: bounce 2s infinite;
-    }
-
-    @keyframes bounce {
-      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-      40% { transform: translateY(-10px); }
-      60% { transform: translateY(-5px); }
-    }
-
-    /* Shared Layout Structure */
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 60px 24px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .section-title {
-      font-family: 'Great Vibes', cursive;
-      font-size: 3.2rem;
-      color: var(--accent-pink);
-      text-align: center;
-      margin-bottom: 40px;
-    }
-
-    /* Photo Gallery Grid */
-    .photo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .photo-slot {
-      aspect-ratio: 1 / 1;
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-      transition: transform 0.3s ease;
-      position: relative;
-    }
-
-    .photo-slot:hover {
-      transform: translateY(-4px);
-    }
-
-    .photo-slot img {
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      background: #000;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #ffd6e8;
+      touch-action: none;
+    }
+    canvas {
       display: block;
+      width: 100vw;
+      height: 100vh;
     }
-
-    /* Single Message Note Card */
-    .single-note-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 36px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-      text-align: left;
-    }
-
-    .single-note-card h3 {
-      font-size: 1.5rem;
-      color: var(--accent-pink);
-      margin-bottom: 16px;
-    }
-
-    .single-note-card p {
-      color: var(--text-main);
-      font-size: 1.05rem;
-      line-height: 1.8;
-      margin-bottom: 16px;
-    }
-
-    .single-note-card p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Interactive Reasons Jar Card */
-    .jar-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 36px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    .caption {
+      position: fixed;
+      bottom: 42px;
+      left: 0;
+      right: 0;
       text-align: center;
+      pointer-events: none;
+      padding: 0 20px;
     }
-
-    .jar-icon {
-      font-size: 3.5rem;
-      margin-bottom: 10px;
+    .message {
+      font-size: clamp(18px, 5vw, 24px);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: #ffe3ef;
+      text-shadow: 0 0 18px rgba(255, 110, 170, 0.45), 0 2px 10px rgba(0, 0, 0, 0.95);
     }
-
-    .jar-display {
-      min-height: 80px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      color: var(--text-main);
-      padding: 15px;
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 12px;
-      border: 1px dashed var(--border-color);
-      margin-bottom: 20px;
-      transition: all 0.3s ease;
-    }
-
-    .jar-btn {
-      padding: 12px 28px;
-      background: var(--accent-pink);
-      border: none;
-      border-radius: 30px;
-      color: #000;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      box-shadow: 0 0 15px var(--accent-glow);
-      transition: transform 0.2s ease;
-    }
-
-    .jar-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* Envelope Secret Note Card */
-    .envelope-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 36px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.3s ease;
-    }
-
-    .envelope-card:hover {
-      transform: translateY(-3px);
-    }
-
-    .envelope-icon {
-      font-size: 4rem;
-      margin-bottom: 10px;
-      transition: transform 0.3s ease;
-    }
-
-    .envelope-message {
-      display: none;
-      margin-top: 20px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-color);
-      text-align: left;
-      font-size: 1.05rem;
-      line-height: 1.8;
-      color: var(--text-main);
-      animation: fadeIn 0.5s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Timeline Section */
-    .timeline {
-      position: relative;
-      padding: 20px 0;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 2px;
-      background: linear-gradient(180deg, transparent, var(--accent-pink), transparent);
-      transform: translateX(-50%);
-    }
-
-    .timeline-item {
-      display: flex;
-      justify-content: flex-end;
-      padding-right: 30px;
-      position: relative;
-      margin-bottom: 40px;
-      width: 50%;
-    }
-
-    .timeline-item:nth-child(even) {
-      align-self: flex-end;
-      justify-content: flex-start;
-      padding-right: 0;
-      padding-left: 30px;
-      margin-left: 50%;
-    }
-
-    .timeline-node {
-      position: absolute;
-      top: 15px;
-      right: -8px;
-      width: 16px;
-      height: 16px;
-      background-color: var(--accent-pink);
-      border-radius: 50%;
-      box-shadow: 0 0 10px var(--accent-pink);
-    }
-
-    .timeline-item:nth-child(even) .timeline-node {
-      right: auto;
-      left: -8px;
-    }
-
-    .timeline-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 24px;
-      width: 100%;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-    }
-
-    .timeline-date {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--accent-pink);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 6px;
-    }
-
-    .timeline-card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 8px;
-    }
-
-    .timeline-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* Letter Section */
-    .letter-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 40px;
-      position: relative;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-    }
-
-    .letter-card p {
-      font-size: 1.05rem;
-      color: var(--text-main);
-      margin-bottom: 20px;
-      line-height: 1.8;
-    }
-
-    .signature {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2.2rem;
-      color: var(--accent-pink);
-      text-align: right;
-      margin-top: 30px;
-    }
-
-    /* Responsive Design */
-    @media (max-width: 768px) {
-      .timeline::before {
-        left: 20px;
-      }
-
-      .timeline-item, .timeline-item:nth-child(even) {
-        width: 100%;
-        margin-left: 0;
-        padding-left: 50px;
-        padding-right: 0;
-      }
-
-      .timeline-node, .timeline-item:nth-child(even) .timeline-node {
-        left: 12px;
-      }
-
-      .letter-card, .single-note-card, .jar-card, .envelope-card {
-        padding: 28px 20px;
-      }
-
-      .counter-grid {
-        gap: 8px;
-      }
-
-      .counter-box {
-        min-width: 60px;
-        padding: 8px 12px;
-      }
-
-      .counter-num {
-        font-size: 1.1rem;
-      }
-
-      .cat-svg {
-        width: 50px;
-      }
+    .hint {
+      display: block;
+      margin-top: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: rgba(255, 214, 232, 0.42);
     }
   </style>
 </head>
 <body>
+  <canvas id="scene"></canvas>
 
-  <!-- Floating Hearts Background Container -->
-  <div id="heartsContainer"></div>
-
-  <!-- Peeking Edge Vector Cat -->
-  <div class="corner-cat-wrapper" onclick="meowSound()" title="Tap me for a meow!">
-    <svg class="cat-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-      <!-- Ears -->
-      <path d="M 25,50 L 10,15 L 45,35 Z" fill="#121829" stroke="#00d2ff" stroke-width="2"/>
-      <path d="M 95,50 L 110,15 L 75,35 Z" fill="#121829" stroke="#00d2ff" stroke-width="2"/>
-      <!-- Inner Ears -->
-      <path d="M 27,45 L 18,22 L 40,35 Z" fill="#00d2ff"/>
-      <path d="M 93,45 L 102,22 L 80,35 Z" fill="#00d2ff"/>
-      <!-- Head -->
-      <ellipse cx="60" cy="65" rx="45" ry="38" fill="#0a0e1a" stroke="#00d2ff" stroke-width="2"/>
-      <!-- Eyes -->
-      <ellipse cx="42" cy="60" rx="6" ry="9" fill="#00d2ff"/>
-      <ellipse cx="78" cy="60" rx="6" ry="9" fill="#00d2ff"/>
-      <circle cx="44" cy="57" r="2.5" fill="#ffffff"/>
-      <circle cx="80" cy="57" r="2.5" fill="#ffffff"/>
-      <!-- Nose & Mouth -->
-      <polygon points="57,70 63,70 60,74" fill="#00d2ff"/>
-      <path d="M 54,77 Q 60,82 60,77 Q 60,82 66,77" fill="none" stroke="#00d2ff" stroke-width="2" stroke-linecap="round"/>
-      <!-- Whiskers -->
-      <line x1="20" y1="62" x2="3" y2="58" stroke="#f3f0f7" stroke-width="1.5" opacity="0.7"/>
-      <line x1="20" y1="68" x2="5" y2="70" stroke="#f3f0f7" stroke-width="1.5" opacity="0.7"/>
-      <line x1="100" y1="62" x2="117" y2="58" stroke="#f3f0f7" stroke-width="1.5" opacity="0.7"/>
-      <line x1="100" y1="68" x2="115" y2="70" stroke="#f3f0f7" stroke-width="1.5" opacity="0.7"/>
-      <!-- Paws resting over edge -->
-      <ellipse cx="40" cy="100" rx="12" ry="7" fill="#121829" stroke="#00d2ff" stroke-width="1.5"/>
-      <ellipse cx="80" cy="100" rx="12" ry="7" fill="#121829" stroke="#00d2ff" stroke-width="1.5"/>
-    </svg>
+  <div class="caption">
+    <div class="message">for my pretty baby🥹❤️</div>
+    <span class="hint">drag to spin • tap to pause</span>
   </div>
-
-  <!-- Login Modal Overlay -->
-  <div class="login-overlay" id="loginOverlay">
-    <div class="login-card">
-      <h2>Happy Birthday</h2>
-      <p>Enter your details to unlock your birthday surprise ✨</p>
-      <form id="loginForm" onsubmit="handleLogin(event)">
-        <div class="input-group">
-          <label for="username">Username</label>
-          <input type="text" id="username" placeholder="Enter username..." required autocomplete="off">
-        </div>
-        <div class="input-group">
-          <label for="password">Password</label>
-          <input type="password" id="password" placeholder="Enter password..." required>
-        </div>
-        <button type="submit" class="login-btn">Unlock ❤️</button>
-        <p class="error-msg" id="errorMsg">Incorrect credentials. Try again!</p>
-      </form>
-    </div>
-  </div>
-
-  <!-- Audio Player Bar -->
-  <div class="music-bar">
-    <button class="music-btn" id="playBtn" onclick="toggleAudio()">▶</button>
-    <span class="music-text" id="musicStatus">Play Birthday Track</span>
-    <audio id="anniversarySong" loop src="song.mp3"></audio>
-  </div>
-
-  <!-- Hero Header -->
-  <header class="hero">
-    <h1>Happy Birthday Sweetheart</h1>
-    <p>Celebrating another beautiful year of your life, your grace, and all the happiness you bring into my world.</p>
-    
-    <!-- Live Birthday Counter -->
-    <div class="counter-grid">
-      <div class="counter-box">
-        <div class="counter-num" id="daysNum">0</div>
-        <div class="counter-label">Days</div>
-      </div>
-      <div class="counter-box">
-        <div class="counter-num" id="hoursNum">0</div>
-        <div class="counter-label">Hours</div>
-      </div>
-      <div class="counter-box">
-        <div class="counter-num" id="minsNum">0</div>
-        <div class="counter-label">Mins</div>
-      </div>
-      <div class="counter-box">
-        <div class="counter-num" id="secsNum">0</div>
-        <div class="counter-label">Secs</div>
-      </div>
-    </div>
-
-    <div class="scroll-indicator">↓ Scroll Down</div>
-  </header>
-
-  <!-- Hardcoded Photo Gallery -->
-  <section class="container">
-    <h2 class="section-title">📸Birthday Girl😂💕</h2>
-    <div class="photo-grid">
-      
-      <div class="photo-slot">
-        <img src="https://i.postimg.cc/PqD7QmgP/788036a0-e2e3-46dd-a2f4-46bc27a5b9a4.jpg" alt="Moment 1">
-      </div>
-
-      <div class="photo-slot">
-        <img src="https://i.postimg.cc/zfhQFnsy/d09f91ea-92fe-4286-9cfd-07a46574ac39.jpg" alt="Moment 2">
-      </div>
-
-      <div class="photo-slot">
-        <img src="https://i.postimg.cc/YSFPz15G/eca60cf9-41ef-4a72-b9b1-85842346a5d0.jpg" alt="Moment 3">
-      </div>
-
-      <div class="photo-slot">
-        <img src="https://i.postimg.cc/NMwzJKtm/IMG-0209.jpg" alt="Moment 4">
-      </div>
-
-      <div class="photo-slot">
-        <img src="https://i.postimg.cc/g0h7HvCk/01d3a851-1d06-4033-b3c9-b2410e83ffcc.jpg" alt="Moment 5">
-      </div>
-
-      <div class="photo-slot">
-        <img src="https://i.postimg.cc/DwHDGCMy/IMG-1084.jpg" alt="Moment 6">
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Reasons I Love You Jar Section -->
-  <section class="container">
-    <h2 class="section-title">Birthday Jar of Wishes</h2>
-    <div class="jar-card">
-      <div class="jar-icon">🫙✨</div>
-      <div class="jar-display" id="jarDisplay">Tap the button below to pull a birthday wish from the jar!</div>
-      <button class="jar-btn" onclick="drawReason()">Pull A Wish 💙</button>
-    </div>
-  </section>
-
-  <!-- Birthday Note Section 1 -->
-  <section class="container">
-    <h2 class="section-title">To The Queen Of My Heart 👑</h2>
-    <div class="single-note-card">
-      <h3>✨ Celebrating You Today</h3>
-      <p>Today is all about you! On this special day, I want to remind you how deeply blessed I am to have you in my life. You bring so much peace, laughter, and light wherever you go.</p>
-      <p>Seeing you grow, excel, and shine brighter each day is my absolute favorite thing. I hope this new age brings you endless joy, sound health, and the fulfillment of every single dream in your heart.</p>
-      <p>Thank you for always being my safe space, my favorite person, and my biggest source of happiness. Happy Birthday my sexy, chubby princess! Today we celebrate you to the fullest 🥹💕🫂.</p>
-    </div>
-  </section>
-
-  <!-- Birthday Sealed Envelope Secret Note Section -->
-  <section class="container">
-    <h2 class="section-title">A Sealed Birthday Surprise</h2>
-    <div class="envelope-card" onclick="openEnvelope()">
-      <div class="envelope-icon" id="envIcon">💌</div>
-      <h3 style="color: var(--accent-pink);" id="envTitle">Tap to Unseal Secret Birthday Note</h3>
-      <div class="envelope-message" id="envMessage">
-        <p>✨ <strong>Secret Birthday Wish:</strong> May this new year of your life be filled with endless smiles, pure happiness, and unforgettable moments. No matter how many birthdays come and go, spoiling you and putting a smile on your face will always be my number one priority. I love you so much, my birthday queen! 🎂🥳💍💕</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Timeline Section -->
-  <section class="container">
-    <h2 class="section-title">Key Milestones</h2>
-    <div class="timeline">
-      
-      <div class="timeline-item">
-        <div class="timeline-node"></div>
-        <div class="timeline-card">
-          <div class="timeline-date">26 August 2025</div>
-          <h3>Where It All Started</h3>
-          <p>The day we made things official. Looking back, it was the best decision I ever made.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-node"></div>
-        <div class="timeline-card">
-          <div class="timeline-date">Late Night Vibes</div>
-          <h3>Our Favorite Walks & Music</h3>
-          <p>From late-night talks to walking under the stars listening to our favorite tracks.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-node"></div>
-        <div class="timeline-card">
-          <div class="timeline-date">Everyday Moments</div>
-          <h3>The Small Things</h3>
-          <p>It's not just the big dates—it's the simple routine, laughing over nothing, and having you in my life🥹💕.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-node"></div>
-        <div class="timeline-card">
-          <div class="timeline-date">Today</div>
-          <h3>Happy Birthday Angel!</h3>
-          <p>Another amazing year around the sun. Cheers to celebrating you today and for many more years to come.</p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Birthday Letter Section 2 -->
-  <section class="container">
-    <h2 class="section-title">A Birthday Message For You</h2>
-    <div class="letter-card">
-      <p>Happy Birthday my sweet baby🥹💕!</p>
-      <p>Today marks the beginning of another wonderful chapter in your life, and I couldn't be more grateful to stand by your side to celebrate it with you.</p>
-      <p>Thank you for all the precious memories, the endless laughs, and for being the most supportive and incredible person ever. Thank you for staying up till this point, for believing in me, and for filling my life with pure warmth and peace 😔🫂. Words can't describe how much I cherish you, just know that I love you beyond measure. Today is all about celebrating you! 🎂🥂💍💕</p>
-      <div class="signature">Forever & Always</div>
-    </div>
-  </section>
 
   <script>
-    const CORRECT_USER = "Angel";
-    const CORRECT_PASS = "08/10/2008";
-    
-    // Live Birthday Counter (Counts days/hours elapsed on her birthday)
-    const startDate = new Date();
-    startDate.setHours(0,0,0,0);
+    const canvas = document.getElementById("scene");
+    const ctx = canvas.getContext("2d");
 
-    const reasons = [
-      "Wishing you a year filled with pure joy, unconditional love, and big smiles! 🎂✨",
-      "May all your birthday wishes and deepest prayers come true today! 🙏💙",
-      "To the girl with the prettiest smile and sweetest heart—Happy Birthday! 🥹💕",
-      "You deserve the absolute best today and every single day after! 🥳👑",
-      "Thank you for existing and making my world so much brighter! 🌟",
-      "P.S. Life with you is completely purr-fect! Happy Birthday my love! 🐾🐱💕",
-      "Here's to making this birthday the most memorable one yet! 💍💙"
-    ];
+    const GOLDEN = Math.PI * (3 - Math.sqrt(5));
+    const CHARS = ".,:-=+*#%@";
 
-    function updateLiveCounter() {
-      const now = new Date();
-      const diff = Math.abs(now - startDate);
+    let W = 0, H = 0, dpr = 1;
+    let rotY = 0;
+    let tiltX = 0.70;
+    let autoRotate = true;
+    let dragging = false;
+    let lastX = 0, lastY = 0;
+    let moved = false;
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / 1000 / 60) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
-
-      document.getElementById('daysNum').textContent = days;
-      document.getElementById('hoursNum').textContent = hours;
-      document.getElementById('minsNum').textContent = minutes;
-      document.getElementById('secsNum').textContent = seconds;
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    setInterval(updateLiveCounter, 1000);
-    updateLiveCounter();
-
-    function drawReason() {
-      const display = document.getElementById('jarDisplay');
-      const randomMsg = reasons[Math.floor(Math.random() * reasons.length)];
-      display.style.opacity = 0;
-      setTimeout(() => {
-        display.textContent = randomMsg;
-        display.style.opacity = 1;
-      }, 200);
+    function smoothstep(edge0, edge1, x) {
+      const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+      return t * t * (3 - 2 * t);
     }
 
-    function openEnvelope() {
-      const msg = document.getElementById('envMessage');
-      const icon = document.getElementById('envIcon');
-      const title = document.getElementById('envTitle');
-      
-      if (msg.style.display === 'block') {
-        msg.style.display = 'none';
-        icon.textContent = '💌';
-        title.textContent = 'Tap to Unseal Secret Birthday Note';
-      } else {
-        msg.style.display = 'block';
-        icon.textContent = '📂';
-        title.textContent = 'Secret Birthday Note Unsealed ✨';
-      }
-    }
+    function buildFlowerPoints() {
+      const pts = [];
+      const ROSE_SIZE = 1.0;
+      const petals = 30;
 
-    function meowSound() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(450, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(750, ctx.currentTime + 0.15);
-        osc.frequency.exponentialRampToValueAtTime(400, ctx.currentTime + 0.35);
-        
-        gain.gain.setValueAtTime(0.2, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
-        
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.35);
-      } catch (e) {
-        console.log("Audio not supported yet");
-      }
-    }
+      // 1. Petals (deep rose base -> bright pink -> soft white-pink tips)
+      for (let k = 0; k < petals; k++) {
+        const q = k / (petals - 1);
+        const reach = ROSE_SIZE * (0.55 + 0.65 * q);
+        const span = 1.35 - 0.50 * q;
+        const ns = 20;
+        const nu = 16;
 
-    function createFloatingHearts() {
-      const container = document.getElementById('heartsContainer');
-      const hearts = ['💙', '✨', '🎂', '🥳', '🌸', '🐾', '🎈'];
+        for (let i = 0; i < ns; i++) {
+          const s = 0.18 + (0.82 * i) / (ns - 1);
+          const lean = (3 + 62 * Math.pow(q, 1.15)) * (Math.PI / 180);
+          const curl = 0.55 * q * smoothstep(0.62, 1.0, s);
 
-      setInterval(() => {
-        const heart = document.createElement('div');
-        heart.classList.add('floating-heart');
-        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
-        heart.style.left = Math.random() * 100 + 'vw';
-        heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
-        container.appendChild(heart);
+          for (let j = 0; j < nu; j++) {
+            const u = -1 + (2 * j) / (nu - 1);
+            const edge = 1.0 - 0.20 * Math.pow(Math.abs(u), 2.6);
 
-        setTimeout(() => {
-          heart.remove();
-        }, 7000);
-      }, 800);
-    }
+            let radius = 0.04 + 0.11 * q + reach * s * edge * Math.sin(lean) - 0.10 * curl;
+            radius += 0.03 * u * (1 - 0.4 * q);
 
-    createFloatingHearts();
+            const height =
+              reach * s * edge * Math.cos(lean) * (1.0 - 0.12 * q) -
+              0.09 * curl +
+              0.06 * (1 - q);
 
-    function handleLogin(event) {
-      event.preventDefault();
-      const userIn = document.getElementById('username').value.trim();
-      const passIn = document.getElementById('password').value.trim();
-      const errorMsg = document.getElementById('errorMsg');
-      const overlay = document.getElementById('loginOverlay');
+            const angle = GOLDEN * k + u * span * (0.35 + 0.65 * Math.sin(s * Math.PI * 0.85));
 
-      if (userIn.toLowerCase() === CORRECT_USER.toLowerCase() && passIn === CORRECT_PASS) {
-        errorMsg.style.display = 'none';
-        triggerConfetti();
+            const x = radius * Math.cos(angle);
+            const z = radius * Math.sin(angle);
+            const y = height - 0.30;
 
-        const audio = document.getElementById('anniversarySong');
-        const playBtn = document.getElementById('playBtn');
-        const statusText = document.getElementById('musicStatus');
-        
-        audio.play().then(() => {
-          playBtn.textContent = '❚❚';
-          statusText.textContent = 'Playing...';
-        }).catch(() => {
-          console.log("Audio play blocked");
-        });
+            const tip = s * edge;
+            const centerDark = 1 - Math.abs(u) * 0.35;
+            const r = Math.min(255, Math.round((155 + 95 * tip + 25 * q) * centerDark));
+            const g = Math.min(255, Math.round((65 + 145 * Math.pow(tip, 1.7) + 25 * (1 - s)) * centerDark));
+            const b = Math.min(255, Math.round((105 + 125 * tip + 18 * (1 - q)) * centerDark));
 
-        overlay.classList.add('hidden');
-      } else {
-        errorMsg.style.display = 'block';
-      }
-    }
-
-    function triggerConfetti() {
-      const count = 200;
-      const defaults = { origin: { y: 0.7 } };
-
-      function fire(particleRatio, opts) {
-        confetti(Object.assign({}, defaults, opts, {
-          particleCount: Math.floor(count * particleRatio)
-        }));
+            const speckle = Math.sin(k * 17.3 + i * 9.1 + j * 13.7) > 0.94 && s > 0.28 && s < 0.72;
+            pts.push({
+              x, y, z,
+              r: speckle ? 150 : r,
+              g: speckle ? 25 : g,
+              b: speckle ? 65 : b,
+              shade: 0.4 + 0.6 * tip * (0.65 + 0.35 * q),
+            });
+          }
+        }
       }
 
-      fire(0.25, { spread: 26, startVelocity: 55 });
-      fire(0.2, { spread: 60 });
-      fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
-      fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
-      fire(0.1, { spread: 120, startVelocity: 45 });
-    }
-
-    function toggleAudio() {
-      const audio = document.getElementById('anniversarySong');
-      const playBtn = document.getElementById('playBtn');
-      const statusText = document.getElementById('musicStatus');
-
-      if (audio.paused) {
-        audio.play();
-        playBtn.textContent = '❚❚';
-        statusText.textContent = 'Playing...';
-      } else {
-        audio.pause();
-        playBtn.textContent = '▶';
-        statusText.textContent = 'Play Birthday Track';
+      // 2. Center filaments & orange anthers
+      const stamens = 7;
+      for (let k = 0; k < stamens; k++) {
+        const ang = (k / stamens) * Math.PI * 2 + 0.25;
+        const len = 0.58;
+        for (let i = 0; i < 12; i++) {
+          const t = i / 11;
+          const rad = 0.03 + 0.16 * t;
+          const y = 0.05 + len * t - 0.30;
+          pts.push({
+            x: rad * Math.cos(ang),
+            y,
+            z: rad * Math.sin(ang),
+            r: 185, g: 215, b: 140,
+            shade: 0.65 + 0.35 * t,
+          });
+        }
+        for (let m = 0; m < 8; m++) {
+          const off = (m - 3.5) * 0.012;
+          pts.push({
+            x: 0.19 * Math.cos(ang) + off * Math.sin(ang),
+            y: 0.33 + (m % 2 === 0 ? 0.012 : -0.01),
+            z: 0.19 * Math.sin(ang) - off * Math.cos(ang),
+            r: 235, g: 95, b: 35,
+            shade: 0.95,
+          });
+        }
       }
+
+      return pts;
     }
+
+    const points = buildFlowerPoints();
+
+    function render() {
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, W, H);
+
+      if (autoRotate && !dragging) {
+        rotY += 0.008;
+      }
+
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
+
+      const scale = Math.min(W, H) * 0.42;
+      const cx = W / 2;
+      const cy = H * 0.46;
+      const fontSize = Math.max(7, Math.min(11, Math.round(Math.min(W, H) / 48)));
+
+      const projected = new Array(points.length);
+      for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+
+        const x1 = p.x * cosY - p.z * sinY;
+        const z1 = p.x * sinY + p.z * cosY;
+
+        const y2 = p.y * cosX - z1 * sinX;
+        const z2 = p.y * sinX + z1 * cosX;
+
+        const perspective = 2.9 / (2.9 - z2);
+        const sx = cx + x1 * scale * perspective;
+        const sy = cy - y2 * scale * perspective;
+
+        projected[i] = { sx, sy, z: z2, p };
+      }
+
+      projected.sort((a, b) => a.z - b.z);
+
+      ctx.font = `600 ${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (let i = 0; i < projected.length; i++) {
+        const { sx, sy, z, p } = projected[i];
+        const depthLight = Math.max(0.28, Math.min(1.15, (z + 1.2) * 0.48));
+        const lum = Math.max(0, Math.min(1, p.shade * depthLight));
+        const charIdx = Math.min(CHARS.length - 1, Math.floor(lum * CHARS.length));
+
+        const r = Math.min(255, Math.round(p.r * depthLight));
+        const g = Math.min(255, Math.round(p.g * depthLight));
+        const b = Math.min(255, Math.round(p.b * depthLight));
+
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        ctx.fillText(CHARS[charIdx], sx, sy);
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      moved = false;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
+      rotY += dx * 0.01;
+      tiltX = Math.max(-1.1, Math.min(1.4, tiltX + dy * 0.008));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    window.addEventListener("pointerup", () => {
+      if (dragging && !moved) autoRotate = !autoRotate;
+      dragging = false;
+    });
+
+    window.addEventListener("resize", resize);
+    resize();
+    render();
   </script>
 </body>
 </html>
