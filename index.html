@@ -90,8 +90,8 @@
     <span id="musicLabel">Tap for music</span>
   </button>
 
-  <!-- Put your uploaded audio file at the repo root and match its exact filename/extension -->
-  <audio id="bgm" src="./music.mp3" autoplay loop playsinline preload="auto"></audio>
+  <!-- Keep song.mp3 in the same repository root as index.html -->
+  <audio id="bgm" src="./song.mp3" autoplay loop playsinline preload="auto"></audio>
 
   <div class="caption">
     <div class="message">for my pretty baby🥹❤️</div>
@@ -115,7 +115,7 @@
       if (playing) {
         musicLabel.textContent = "Pause music";
       } else if (bgm.error) {
-        musicLabel.textContent = "Check music.mp3";
+        musicLabel.textContent = "Check song.mp3";
       } else {
         musicLabel.textContent = fallbackArmed ? "Tap for music" : "Play music";
       }
@@ -160,7 +160,7 @@
           bgm.pause();
         }
       } catch (_) {
-        musicLabel.textContent = "Check music.mp3";
+        musicLabel.textContent = "Check song.mp3";
       }
       syncMusicUI();
     }
@@ -292,4 +292,86 @@
 
     function render() {
       ctx.fillStyle = "#000";
-      ctx.fillRect(0,
+      ctx.fillRect(0, 0, W, H);
+
+      if (autoRotate && !dragging) {
+        rotY += 0.008;
+      }
+
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
+
+      const scale = Math.min(W, H) * 0.42;
+      const cx = W / 2;
+      const cy = H * 0.46;
+      const fontSize = Math.max(7, Math.min(11, Math.round(Math.min(W, H) / 48)));
+
+      const projected = new Array(points.length);
+      for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+
+        const x1 = p.x * cosY - p.z * sinY;
+        const z1 = p.x * sinY + p.z * cosY;
+
+        const y2 = p.y * cosX - z1 * sinX;
+        const z2 = p.y * sinX + z1 * cosX;
+
+        const perspective = 2.9 / (2.9 - z2);
+        const sx = cx + x1 * scale * perspective;
+        const sy = cy - y2 * scale * perspective;
+
+        projected[i] = { sx, sy, z: z2, p };
+      }
+
+      projected.sort((a, b) => a.z - b.z);
+
+      ctx.font = `600 ${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (let i = 0; i < projected.length; i++) {
+        const { sx, sy, z, p } = projected[i];
+        const depthLight = Math.max(0.28, Math.min(1.15, (z + 1.2) * 0.48));
+        const lum = Math.max(0, Math.min(1, p.shade * depthLight));
+        const charIdx = Math.min(CHARS.length - 1, Math.floor(lum * CHARS.length));
+
+        const r = Math.min(255, Math.round(p.r * depthLight));
+        const g = Math.min(255, Math.round(p.g * depthLight));
+        const b = Math.min(255, Math.round(p.b * depthLight));
+
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        ctx.fillText(CHARS[charIdx], sx, sy);
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      moved = false;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
+      rotY += dx * 0.01;
+      tiltX = Math.max(-1.1, Math.min(1.4, tiltX + dy * 0.008));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    window.addEventListener("pointerup", () => {
+      if (dragging && !moved) autoRotate = !autoRotate;
+      dragging = false;
+    });
+
+    window.addEventListener("resize", resize);
+    resize();
+    render();
+  </script>
+</body>
+</html>
